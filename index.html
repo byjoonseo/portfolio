@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="하이드로겔 제형 설계와 생물학적 효능평가 경험을 갖춘 생명공학 연구자 박준서의 포트폴리오">
+  <title>박준서 포트폴리오</title>
+  <style>
+    :root {
+      --primary: #111111;
+      --primary-dark: #000000;
+      --ink: #111111;
+      --muted: #6b7280;
+      --line: #cfcfcf;
+      --soft: #f1f1ef;
+      --white: #ffffff;
+      --accent: #64748b;
+      --accent-soft: rgba(100, 116, 139, .16);
+      --radius: 2px;
+      --shadow: none;
+      --nav-height: 72px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 24px); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #e9e9e7;
+      font-family: Pretendard, SUIT, Inter, "Noto Sans KR", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid rgba(37, 99, 235, .35); outline-offset: 3px; }
+    .container { width: min(1180px, calc(100% - 56px)); margin: 0 auto; }
+    .skip-link {
+      position: fixed; left: 16px; top: -80px; z-index: 200;
+      padding: 10px 16px; color: var(--white); background: var(--ink); border-radius: 8px;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* 고정 내비게이션 */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 100; isolation: isolate; height: var(--nav-height);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, .68) 0%, rgba(232, 232, 230, .50) 100%);
+      border-top: 1px solid rgba(255, 255, 255, .96);
+      border-bottom: 1px solid rgba(17, 17, 17, .10);
+      box-shadow:
+        0 9px 26px rgba(17, 17, 17, .075),
+        inset 0 1px rgba(255, 255, 255, .94),
+        inset 0 -2px rgba(255, 255, 255, .38);
+      backdrop-filter: blur(22px) saturate(128%);
+      -webkit-backdrop-filter: blur(22px) saturate(128%);
+    }
+    .site-header::after {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 22% -50%, rgba(255, 255, 255, .82), transparent 52%),
+        linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .16) 48%, transparent 100%);
+    }
+    .nav-wrap { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+    .brand > span:last-child { position: relative; top: 2px; }
+    .brand-mark {
+      width: 28px; height: 28px; display: grid; place-items: center; overflow: visible;
+      background: transparent; border-radius: 0;
+    }
+    .brand-mark img { width: 140%; height: 140%; max-width: none; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a {
+      display: block; padding: 8px 10px; color: var(--muted); border-radius: 0;
+      font-size: 14px; font-weight: 650; transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: transparent; box-shadow: inset 0 -1px var(--ink); }
+    .nav-links .resume-nav { color: var(--white); background: var(--primary); margin-left: 5px; }
+    .nav-links .resume-nav:hover { color: var(--white); background: var(--primary-dark); }
+    .menu-toggle {
+      display: none; width: 42px; height: 42px; padding: 0; border: 1px solid rgba(17, 17, 17, .16);
+      color: var(--ink); background: linear-gradient(145deg, rgba(255, 255, 255, .74), rgba(235, 235, 233, .48));
+      border-radius: 14px; cursor: pointer;
+      box-shadow: 0 5px 14px rgba(17, 17, 17, .07), inset 0 1px rgba(255, 255, 255, .92);
+    }
+    .menu-toggle span { display: block; width: 19px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .2s, opacity .2s; }
+
+    /* 공통 섹션 */
+    main, footer { width: min(1360px, 100%); margin-inline: auto; background: var(--white); }
+    main { overflow: hidden; box-shadow: 0 0 34px rgba(17, 17, 17, .05); }
+    section { padding: 92px 0; scroll-margin-top: calc(var(--nav-height) + 10px); }
+    .section-soft { background: var(--soft); }
+    .section-head { display: flex; justify-content: center; align-items: end; gap: 30px; margin-bottom: 48px; text-align: center; }
+    .section-head > div { margin-inline: auto; }
+    .section-head .eyebrow, .section-head .section-title-row { justify-content: center; }
+    .section-head h2::after {
+      content: ""; display: block; width: 46px; height: 2px; margin: 14px auto 0; background: var(--ink);
+    }
+    .section-title-row { display: flex; align-items: center; gap: 13px; }
+    .section-icon { font-size: 28px; line-height: 1; filter: grayscale(.12); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px;
+      color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--ink); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Inter, Pretendard, SUIT, "Noto Sans KR", sans-serif; font-weight: 800; }
+    h1 { margin-bottom: 18px; font-size: clamp(43px, 7vw, 74px); line-height: 1.05; letter-spacing: -.055em; }
+    h2 { margin-bottom: 0; font-size: clamp(31px, 4vw, 44px); line-height: 1.15; letter-spacing: -.04em; }
+    h3 { line-height: 1.32; letter-spacing: -.022em; }
+    .section-intro { max-width: 560px; margin: 0; color: var(--muted); }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* 프로필 */
+    .profile { min-height: 720px; padding-top: calc(var(--nav-height) + 90px); display: flex; align-items: center; position: relative; background: var(--white); }
+    .profile::before {
+      content: ""; display: block; position: absolute; inset: calc(var(--nav-height) + 42px) 4% 40px;
+      border: 1px solid #d7d7d4; background: #f5f5f3;
+    }
+    .profile-grid { position: relative; display: block; text-align: center; }
+    .profile-grid > .reveal:first-child { max-width: 860px; margin: 0 auto; }
+    .profile .eyebrow { justify-content: center; }
+    .english-name { display: block; margin-top: 10px; color: var(--muted); font-size: clamp(18px, 2.5vw, 26px); font-weight: 500; letter-spacing: .01em; }
+    .role { margin-bottom: 22px; color: #4b5563; font-size: clamp(18px, 2.2vw, 21px); font-weight: 720; letter-spacing: -.018em; }
+    .profile-copy { max-width: 760px; margin: 0 auto 30px; }
+    .profile-focus { margin-bottom: 15px; color: var(--ink); font-size: clamp(20px, 2.35vw, 24px); font-weight: 760; letter-spacing: -.018em; }
+    .profile-scope { margin: 0; color: #606977; font-size: clamp(15px, 1.7vw, 17px); font-weight: 580; line-height: 1.85; }
+    .profile-scope span { white-space: nowrap; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .profile .actions { justify-content: center; }
+    .profile .actions { gap: 9px; }
+    .profile .actions .button { min-height: 42px; padding: 8px 14px; font-size: 14px; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border: 1px solid var(--ink); color: var(--ink); background: var(--white);
+      border-radius: 0; font-weight: 750; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+    }
+    .button:hover {
+      transform: translateY(-3px); border-color: var(--accent);
+      box-shadow: 0 8px 22px var(--accent-soft), 0 0 0 1px rgba(100, 116, 139, .07);
+    }
+    .button-primary { color: var(--white); border-color: var(--primary); background: var(--primary); }
+    .button-primary:hover { border-color: var(--primary-dark); background: var(--primary-dark); }
+    .button svg { width: 17px; height: 17px; }
+    .profile-photo-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
+    .profile-photo {
+      display: block; width: 124px; height: 124px; object-fit: cover; object-position: center 20%;
+      border: 1px solid var(--ink); border-radius: 50%; background: var(--soft);
+      animation: hero-float 5.5s ease-in-out infinite;
+    }
+
+    /* 소개 및 키워드 */
+    .about-grid { display: grid; grid-template-columns: .55fr 1.45fr; gap: 80px; align-items: start; }
+    .about-copy { max-width: 760px; color: var(--muted); font-size: 17px; }
+    .about-name { margin-bottom: 22px; color: var(--ink); font-size: clamp(27px, 4vw, 38px); font-weight: 750; letter-spacing: -.03em; }
+    .about-name span { display: block; margin-top: 3px; color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: .02em; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .profile-keywords {
+      display: grid; grid-template-columns: repeat(3, max-content);
+      max-width: 680px; justify-content: center; margin: 0 auto 32px;
+    }
+    .tag { display: inline-flex; align-items: center; justify-content: center; text-align: center; padding: 7px 12px; border: 1px solid var(--ink); color: var(--ink); background: transparent; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .profile-keywords { gap: 7px; }
+    .profile-keywords .tag { padding: 5px 10px; font-size: 12px; font-weight: 680; }
+
+    /* 기술 */
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; gap: 14px; }
+    .skill-card, .project-card, .edu-card, .academic-card {
+      border: 1px solid #d7d7d4; border-top-color: var(--ink);
+      background: rgba(255, 255, 255, .76); border-radius: 6px;
+      box-shadow: none; transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+    .skill-card:hover, .project-card:hover, .edu-card:hover, .academic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(17, 17, 17, .055);
+    }
+    .skill-card { min-height: 205px; padding: 20px; background: #f8f8f7; }
+    .skill-index { color: var(--primary); font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+    .skill-icon { display: block; width: 34px; height: 34px; margin-top: 18px; font-size: 29px; line-height: 34px; }
+    .skill-icon svg { display: block; width: 34px; height: 34px; }
+    .skill-card h3 { margin: 13px 0 12px; font-size: 18px; }
+    .plain-list { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+    .plain-list li { position: relative; padding-left: 14px; margin-top: 5px; font-size: 14px; }
+    .plain-list li::before { content: ""; position: absolute; left: 0; top: .72em; width: 4px; height: 4px; background: var(--primary); border-radius: 50%; }
+
+    /* 프로젝트 */
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .project-card { display: flex; flex-direction: column; padding: 22px; }
+    .project-number { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; color: var(--primary); font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+    .project-type { color: var(--muted); font-size: 12px; letter-spacing: 0; }
+    .project-card h3 { min-height: 54px; margin-bottom: 14px; font-size: 20px; }
+    .project-desc { color: var(--muted); font-size: 14px; }
+    .achievement-list { padding: 18px 0 18px 19px; margin: 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 13px; }
+    .achievement-list li + li { margin-top: 7px; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .project-tags .tag { padding: 4px 8px; border-color: #aaa; color: var(--muted); background: transparent; font-size: 11px; }
+    .project-card .button { width: 100%; margin-top: auto; }
+
+    /* 교육과 학력 */
+    .timeline { position: relative; max-width: 920px; margin-left: auto; }
+    .timeline::before { content: ""; position: absolute; top: 12px; bottom: 12px; left: 7px; width: 1px; background: var(--line); }
+    .edu-card { position: relative; margin-left: 40px; padding: 22px 24px; }
+    .edu-card + .edu-card { margin-top: 17px; }
+    .edu-card::before { content: ""; position: absolute; left: -40px; top: 33px; width: 13px; height: 13px; border: 3px solid var(--white); background: var(--primary); border-radius: 50%; box-shadow: 0 0 0 1px #bfdbfe; }
+    .edu-top { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: start; }
+    .edu-card h3 { margin-bottom: 3px; font-size: 19px; }
+    .institution { margin: 0; color: var(--muted); font-size: 14px; }
+    .edu-meta { text-align: right; color: var(--muted); font-size: 13px; }
+    .edu-hours { color: var(--primary); font-weight: 800; }
+    .edu-card .plain-list { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 24px; padding-top: 16px; margin-top: 18px; border-top: 1px solid var(--line); }
+    .academic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 780px; margin: 0 auto; }
+    .academic-card { padding: 18px 20px; }
+    .academic-period { display: block; margin-bottom: 17px; color: var(--primary); font-size: 13px; font-weight: 800; }
+    .academic-card h3 { margin-bottom: 5px; font-size: 24px; }
+    .academic-card p { margin: 0; color: var(--muted); }
+
+    /* 학내외활동: Education과 동일한 정보 구조 */
+    .activity-card .institution { max-width: 650px; margin-top: 7px; line-height: 1.65; }
+    #awards .edu-card .plain-list { grid-template-columns: 1fr; }
+
+    /* 연락처 */
+    .contact-panel {
+      display: grid; grid-template-columns: 1.15fr .85fr; gap: 80px; align-items: end;
+      padding: 54px; color: var(--white); background: var(--ink); border-radius: 0;
+    }
+    .contact-panel .eyebrow { color: #93c5fd; }
+    .contact-panel .eyebrow::before { background: #60a5fa; }
+    .contact-panel h2 { margin-bottom: 20px; }
+    .contact-copy { max-width: 590px; margin: 0; color: #cbd5e1; font-size: 17px; }
+    .contact-details { display: grid; gap: 12px; margin: 30px 0; }
+    .contact-item { display: grid; grid-template-columns: 75px 1fr; gap: 12px; color: #e2e8f0; font-size: 14px; }
+    .contact-item span { color: #94a3b8; }
+    .contact-panel .button:not(.button-primary) { color: var(--white); border-color: #475569; background: transparent; }
+    .contact-name { text-align: right; }
+    .contact-name strong { display: block; font-size: clamp(36px, 5vw, 58px); line-height: 1.1; letter-spacing: -.04em; }
+    .contact-name span { color: #94a3b8; }
+    footer { padding: 30px 0; color: var(--muted); font-size: 13px; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 20px; }
+
+    /* 프로젝트 상세 모달 */
+    .modal {
+      position: fixed; inset: 0; z-index: 300; display: none; padding: 24px;
+      align-items: center; justify-content: center; background: rgba(15, 23, 42, .68);
+    }
+    .modal.open { display: flex; }
+    .modal-dialog {
+      width: min(830px, 100%); max-height: min(850px, calc(100vh - 48px)); overflow-y: auto;
+      background: var(--white); border-radius: 22px; box-shadow: 0 25px 70px rgba(15, 23, 42, .3);
+    }
+    .modal-head {
+      position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 24px;
+      padding: 26px 30px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+    }
+    .modal-kicker { margin-bottom: 5px; color: var(--primary); font-size: 12px; font-weight: 850; letter-spacing: .12em; }
+    .modal-head h2 { font-size: clamp(23px, 4vw, 31px); }
+    .modal-close {
+      flex: 0 0 42px; width: 42px; height: 42px; border: 1px solid var(--line);
+      color: var(--ink); background: var(--white); border-radius: 50%; cursor: pointer; font-size: 23px; line-height: 1;
+    }
+    .modal-body { padding: 30px; }
+    .modal-meta { display: inline-flex; padding: 6px 10px; margin-bottom: 24px; color: var(--primary); background: #eff6ff; border-radius: 8px; font-size: 13px; font-weight: 750; }
+    .modal-scheme { overflow: hidden; margin: 0 0 28px; padding: 12px; border: 1px solid var(--line); background: var(--white); }
+    .modal-scheme img { display: block; width: 100%; height: auto; object-fit: contain; transition: transform .55s ease, filter .55s ease; }
+    .modal-scheme:hover img { transform: scale(1.025); filter: contrast(1.025) saturate(1.04); }
+    .modal-scheme figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; text-align: center; }
+    .modal-section-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .modal-section {
+      margin: 0; padding: 22px; border: 1px solid var(--line);
+      background: #f8f8f7; border-radius: 10px;
+    }
+    .modal-section + .modal-section { margin-top: 0; }
+    .modal-section h3 { margin-bottom: 11px; font-size: 18px; }
+    .modal-section p, .modal-section ul { margin-bottom: 0; color: var(--muted); font-size: 16px; line-height: 1.85; }
+    .modal-section ul { padding-left: 19px; }
+    .modal-section li + li { margin-top: 7px; }
+    .paper-info { display: grid; grid-template-columns: 100px 1fr; gap: 5px 15px; }
+    .paper-info dt { color: var(--muted); }
+    .paper-info dd { margin: 0; font-weight: 700; }
+
+    @keyframes hero-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 960px) {
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card h3 { min-height: auto; }
+      .project-card { display: grid; grid-template-columns: .9fr 1.1fr; column-gap: 28px; }
+      .project-number, .project-card h3, .project-desc { grid-column: 1; }
+      .achievement-list, .project-tags, .project-card .button { grid-column: 2; }
+      .achievement-list { grid-row: 1 / span 3; border-top: 0; padding-top: 3px; }
+      .project-tags { align-self: end; }
+      .contact-panel { gap: 40px; padding: 42px; }
+    }
+
+    @media (max-width: 760px) {
+      :root { --nav-height: 64px; }
+      .container { width: min(100% - 32px, 1120px); }
+      .menu-toggle { display: block; }
+      .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      .nav-links {
+        position: absolute; top: calc(100% + 1px); left: 0; right: 0; display: none;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+        padding: 14px 16px 18px;
+        align-items: stretch;
+        background: rgba(242, 242, 240, .96); border-bottom: 1px solid rgba(17, 17, 17, .10);
+        box-shadow: 0 15px 25px rgba(15, 23, 42, .10);
+        backdrop-filter: blur(16px) saturate(112%); -webkit-backdrop-filter: blur(16px) saturate(112%);
+      }
+      .nav-links.open { display: grid; }
+      .nav-links a {
+        position: relative; overflow: hidden; height: 100%; padding: 11px 12px;
+        border: 1px solid rgba(17, 17, 17, .07); border-radius: 12px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(235, 235, 233, .88));
+        box-shadow:
+          inset 0 1px rgba(255, 255, 255, .96),
+          0 3px 9px rgba(17, 17, 17, .04);
+      }
+      .nav-links a::before {
+        content: none;
+      }
+      .nav-links .resume-nav {
+        margin: 2px 0 0; text-align: center;
+      }
+      .nav-links li:last-child { grid-column: 1 / -1; }
+      section { padding: 78px 0; }
+      .profile { min-height: auto; padding-top: calc(var(--nav-height) + 80px); padding-bottom: 78px; }
+      .about-grid, .contact-panel { grid-template-columns: 1fr; }
+      .profile-photo { width: 116px; height: 116px; }
+      .about-grid { gap: 32px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 18px; }
+      .project-card { display: flex; }
+      .project-card h3 { min-height: auto; }
+      .achievement-list { border-top: 1px solid var(--line); padding-top: 18px; }
+      .edu-top { grid-template-columns: 1fr; gap: 10px; }
+      .edu-meta { text-align: left; }
+      .edu-card .plain-list { grid-template-columns: 1fr; }
+      .academic-grid { grid-template-columns: 1fr; }
+      .contact-name { display: none; }
+      .contact-panel { gap: 0; }
+      .footer-wrap { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      body { word-break: normal; overflow-wrap: anywhere; }
+      .container { width: min(100% - 24px, 1120px); }
+      h1 { font-size: 43px; }
+      .actions { flex-direction: column; }
+      .actions .button { width: 100%; }
+      .profile .actions { width: calc(100% - 36px); margin-inline: auto; }
+      .profile-photo { width: 104px; height: 104px; }
+      .profile-keywords { grid-template-columns: repeat(2, max-content); }
+      .skill-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .skill-card h3 { margin-top: 25px; }
+      .edu-card { margin-left: 30px; padding: 22px; }
+      .edu-card::before { left: -30px; }
+      .contact-panel { padding: 30px 22px; border-radius: 20px; }
+      .modal { padding: 10px; align-items: flex-end; }
+      .modal-dialog { max-height: calc(100vh - 20px); border-radius: 18px 18px 12px 12px; }
+      .modal-head, .modal-body { padding: 21px; }
+      .modal-section-grid { grid-template-columns: 1fr; }
+      .modal-section { padding: 19px; }
+      .paper-info { grid-template-columns: 1fr; }
+      .paper-info dd + dt { margin-top: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="site-header">
+    <nav class="container nav-wrap" aria-label="주요 메뉴">
+      <a class="brand" href="#profile" aria-label="박준서 포트폴리오 처음으로">
+        <span class="brand-mark" aria-hidden="true"><img src="researcher-apple-straight-hair.png" alt=""></span>
+        <span>박준서</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="#profile">소개</a></li>
+        <li><a href="#skills">연구 역량</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#education">교육</a></li>
+        <li><a href="#activities">활동</a></li>
+        <li><a href="#awards">수상</a></li>
+        <li><a href="#language">어학</a></li>
+        <li><a href="#academic">학력</a></li>
+        <li><a href="#contact">연락처</a></li>
+        <li><a class="resume-nav resume-link" href="resume.pdf" download="Park_Joonseo_Resume.pdf">이력서</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 프로필 -->
+    <section class="profile" id="profile" aria-labelledby="profile-title">
+      <div class="container profile-grid">
+        <div class="reveal">
+          <div class="profile-photo-wrap">
+            <img class="profile-photo" src="profile.jpg" alt="박준서 증명사진">
+          </div>
+          <span class="eyebrow">Biomaterials Researcher</span>
+          <h1 id="profile-title">박준서<span class="english-name">Park Joonseo</span></h1>
+          <div class="profile-copy">
+            <p class="profile-focus">항염증 하이드로겔 기반 상처 치료 소재 연구</p>
+          </div>
+          <div class="keywords profile-keywords" aria-label="핵심 연구 키워드">
+            <span class="tag">Biomaterials</span><span class="tag">Hydrogel</span>
+            <span class="tag">Hyaluronic Acid</span><span class="tag">Anti-inflammation</span><span class="tag">Cell-based Assay</span><span class="tag">Histological Analysis</span>
+          </div>
+          <div class="actions">
+            <a class="button button-primary" href="#projects">프로젝트 보기</a>
+            <a class="button resume-link" href="resume.pdf" download="Park_Joonseo_Resume.pdf">이력서 다운로드</a>
+            <a class="button" href="master-portfolio.pdf" download="Park_Joonseo_Master_Portfolio.pdf">석사 포트폴리오 다운로드</a>
+            <a class="button" href="mailto:joonseo0301@naver.com">이메일 보내기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 기술 역량 -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Capabilities</span><div class="section-title-row"><h2 id="skills-title">연구 역량</h2><span class="section-icon" aria-hidden="true">🔬</span></div></div>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card reveal">
+            <span class="skill-index">01</span>
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <ellipse cx="20" cy="27" rx="13" ry="6" fill="#BFDBFE" stroke="#111" stroke-width="1.6"/>
+                <path d="M7 27v4c0 3.3 5.8 6 13 6s13-2.7 13-6v-4" fill="#DBEAFE" stroke="#111" stroke-width="1.6"/>
+                <path d="M20 3c4 5.2 6 8.5 6 11a6 6 0 1 1-12 0c0-2.5 2-5.8 6-11Z" fill="#60A5FA" stroke="#111" stroke-width="1.6"/>
+                <path d="M17.4 14.5c.4 1.5 1.4 2.3 3 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>Mechanical Characterization</h3><ul class="plain-list"><li>UTM</li><li>Rheometer</li></ul>
+          </article>
+          <article class="skill-card reveal">
+            <span class="skill-index">02</span>
+            <span class="skill-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M7 5v29M33 5v29M6 34h28" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+                <rect x="14" y="3" width="12" height="7" rx="2" fill="#E2E8F0" stroke="#111" stroke-width="1.5"/>
+                <path d="M18 10h4v8l-2 4-2-4v-8Z" fill="#93C5FD" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M20 22v3" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M11 29h18M13 26h14M15 23h10" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M10 7h4M26 7h4" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <h3>3D Bioprinting</h3><ul class="plain-list"><li>Extrusion-based 3D Printing</li></ul>
+          </article>
+          <article class="skill-card reveal"><span class="skill-index">03</span><span class="skill-icon" aria-hidden="true">🧫</span><h3>Cell-based Assay</h3><ul class="plain-list"><li>Cell Culture</li><li>ELISA</li><li>RT-qPCR</li></ul></article>
+          <article class="skill-card reveal"><span class="skill-index">04</span><span class="skill-icon" aria-hidden="true">🐭</span><h3>In Vivo Evaluation</h3><ul class="plain-list"><li>Histological Analysis</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 대표 프로젝트: JavaScript 데이터로 카드 생성 -->
+    <section class="section-soft" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Selected Research</span><div class="section-title-row"><h2 id="projects-title">프로젝트</h2><span class="section-icon" aria-hidden="true">🧪</span></div></div>
+        </div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- 교육 -->
+    <section id="education" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Training</span><div class="section-title-row"><h2 id="education-title">교육</h2><span class="section-icon" aria-hidden="true">📚</span></div></div>
+        </div>
+        <div class="timeline">
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>AI 활용 실무 교육</h3><p class="institution">한국여성과학기술인육성재단(WISET)</p></div><div class="edu-meta">2026.07 ~ 2026.08<br><span class="edu-hours">120시간</span></div></div><ul class="plain-list"><li>생성형 AI 활용</li><li>Python 기반 데이터 분석 및 시각화</li><li>업무 자동화 실습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>GMP 실무자 양성과정</h3><p class="institution">한국산업기술시험원(KTL)</p></div><div class="edu-meta">2026.06 ~ 2026.07<br><span class="edu-hours">160시간</span></div></div><ul class="plain-list"><li>GMP 및 Data Integrity</li><li>공정·시험법 밸리데이션</li><li>안정성시험 이론 교육</li><li>HPLC 분석 실습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>K-NIBRT 온라인 교육</h3><p class="institution">연세대학교 K-NIBRT</p></div><div class="edu-meta">2026.05<br><span class="edu-hours">60시간</span></div></div><ul class="plain-list"><li>바이오의약품 개발 전주기 이해</li><li>항체의약품 배양 및 정제 공정</li><li>의약품 규제 및 품질관리 체계 학습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>제약바이오산업 연구개발 직무과정 교육</h3><p class="institution">한국보건복지인재원</p></div><div class="edu-meta">2025.06<br><span class="edu-hours">40시간</span></div></div><ul class="plain-list"><li>의약품 연구개발 프로세스 및 신약개발 단계 이해</li><li>의약품 제형개발, 품질관리 및 시험법 개발 기초 학습</li><li>비임상·임상시험 개발 절차와 의약품 인허가 제도 이해</li><li>제약바이오 산업 연구개발 및 특허 전략 학습</li></ul></article>
+          <article class="edu-card reveal"><div class="edu-top"><div><h3>GC-QQQ 질량분석 아카데미</h3><p class="institution">한국 에질런트</p></div><div class="edu-meta">2024.07<br><span class="edu-hours">16시간</span></div></div><ul class="plain-list"><li>GC-QQQ 질량분석 원리 이해</li><li>정성·정량 분석 기법 교육</li><li>장비 운용 실습</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 학내외활동 -->
+    <section class="section-soft" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Activities</span><div class="section-title-row"><h2 id="activities-title">학내외활동</h2><span class="section-icon" aria-hidden="true">✏️</span></div></div>
+        </div>
+        <div class="timeline">
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>ESB</h3><p class="institution">2025 European Social Biomaterial 학회(이탈리아)</p></div><div class="edu-meta">2025.09</div></div>
+            <ul class="plain-list"><li>포스터 발표</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>한국고분자학회</h3><p class="institution">2024 한국고분자학회 추계학술대회</p></div><div class="edu-meta">2024.10</div></div>
+            <ul class="plain-list"><li>포스터 발표</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>논문스터디</h3><p class="institution">논문 발표 스터디 · 스터디장</p></div><div class="edu-meta">2021.07 ~ 2024.04</div></div>
+            <ul class="plain-list"><li>참여자별 관심 분야에 맞춘 논문 발표 기획</li><li>발표 일정 및 주제 조율</li><li>토론 진행 총괄</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>STUDIO</h3><p class="institution">세종대학교 바이오융합공학과 학술동아리</p></div><div class="edu-meta">2022.03 ~ 2022.12</div></div>
+            <ul class="plain-list"><li>논문 읽기 및 토론</li><li>세미나 참석을 통해 다양한 연구 방향을 심층적으로 접함</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top"><div><h3>성남시 청소년수련관</h3><p class="institution">초등학생 대상 프로그램 봉사활동 · 31시간</p></div><div class="edu-meta">2021.07 ~ 2021.09</div></div>
+            <ul class="plain-list"><li>프로그램 수업 보조</li><li>학습 멘토링 수행</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 수상내역 -->
+    <section id="awards" aria-labelledby="awards-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Awards</span><div class="section-title-row"><h2 id="awards-title">수상내역</h2><span class="section-icon" aria-hidden="true">🏆</span></div></div>
+        </div>
+        <div class="timeline">
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top">
+              <div><h3>한양대학교</h3><p class="institution">IC-PBL+ Graduate Championship 장려상</p></div>
+              <div class="edu-meta">2024.08</div>
+            </div>
+            <ul class="plain-list"><li>제1형 당뇨병 치료를 위한 조직공학적 해결 방안을 주제로 세포·조직공학적 접근을 접목한 대안 제시</li></ul>
+          </article>
+          <article class="edu-card activity-card reveal">
+            <div class="edu-top">
+              <div><h3>세종대학교</h3><p class="institution">바이오융합공학과 학술제 우수상</p></div>
+              <div class="edu-meta">2022.09</div>
+            </div>
+            <ul class="plain-list"><li>해양 유래 자외선 차단 물질 shinorine을 활용한 친환경 선크림 개발 아이디어를 제안</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 어학 -->
+    <section class="section-soft" id="language" aria-labelledby="language-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Language Proficiency</span><div class="section-title-row"><h2 id="language-title">어학</h2><span class="section-icon" aria-hidden="true">💬</span></div></div>
+        </div>
+        <div class="academic-grid">
+          <article class="academic-card reveal"><span class="academic-period">2026.05 취득</span><h3>TOEIC</h3><p>905</p></article>
+          <article class="academic-card reveal"><span class="academic-period">2025.08 취득</span><h3>OPIc</h3><p>IH</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 학력 -->
+    <section id="academic" aria-labelledby="academic-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="eyebrow">Academic Background</span><div class="section-title-row"><h2 id="academic-title">학력</h2><span class="section-icon" aria-hidden="true">🎓</span></div></div>
+        </div>
+        <div class="academic-grid">
+          <article class="academic-card reveal"><span class="academic-period">2024.03 — 2026.02</span><h3>한양대학교</h3><p>생명공학과 석사</p></article>
+          <article class="academic-card reveal"><span class="academic-period">2019.03 — 2024.02</span><h3>세종대학교</h3><p>바이오융합공학과 학사</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 연락처 -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow">Contact</span>
+            <div class="section-title-row"><h2 id="contact-title">연락처</h2></div>
+            <p class="contact-copy">이메일 또는 전화로 연락해 주세요.</p>
+            <div class="contact-details">
+              <div class="contact-item"><span>이메일</span><a href="mailto:joonseo0301@naver.com">joonseo0301@naver.com</a></div>
+              <div class="contact-item"><span>전화</span><a href="tel:01043206778">010-4320-6778</a></div>
+            </div>
+            <div class="actions">
+              <a class="button button-primary" href="mailto:joonseo0301@naver.com">이메일 보내기</a>
+              <a class="button" href="tel:01043206778">전화 문의</a>
+              <a class="button resume-link" href="resume.pdf" download="Park_Joonseo_Resume.pdf">이력서 다운로드</a>
+              <a class="button" href="master-portfolio.pdf" download="Park_Joonseo_Master_Portfolio.pdf">석사 포트폴리오 다운로드</a>
+            </div>
+          </div>
+          <div class="contact-name" aria-label="박준서 Park Joonseo"><strong>박준서</strong><span>Park Joonseo</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-wrap"><span>박준서 · Park Joonseo</span><span>Biomaterials Research Portfolio</span></div></footer>
+
+  <!-- 프로젝트 상세 모달 -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div><div class="modal-kicker" id="modal-kicker"></div><h2 id="modal-title"></h2></div>
+        <button class="modal-close" type="button" aria-label="프로젝트 상세 닫기">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    // 프로젝트 데이터: 카드와 모달 콘텐츠를 한 곳에서 관리
+    const projects = [
+      {
+        number: "Project 01",
+        title: "Anti-inflammatory Hydrogel for Wound Healing",
+        type: "석사학위 연구",
+        description: "히알루론산 기반 이중 네트워크 하이드로겔을 설계하여 기계적 안정성과 항염 기능을 동시에 구현하고, 세포 및 동물실험을 통해 상처 치료 효과를 평가한 연구",
+        scheme: "project-01-scheme.png",
+        schemeAlt: "항염증 이중 네트워크 하이드로겔의 상처 회복 과정을 나타낸 석사학위논문 원본 scheme",
+        achievements: ["기계적 강도와 신축성의 상충 관계 개선", "대식세포의 항염 반응 유도", "혈관 생성 및 조직 재생 촉진"],
+        keywords: ["Hydrogel", "Hyaluronic Acid", "Anti-inflammation", "Cell-based Assay", "Wound Healing"],
+        overview: "산화 히알루론산과 hydrazide가 도입된 히알루론산의 공유결합 네트워크에 알지네이트와 스트론튬 이온의 이온가교 네트워크를 추가한 이중 네트워크 하이드로겔 개발",
+        work: ["히알루론산 기반 고분자 합성", "하이드로겔 조성과 가교 조건 설계", "UTM 및 Rheometer 기반 물성 평가", "Self-healing 및 3D 프린팅 적합성 평가", "RAW264.7 및 HaCaT 세포실험", "RT-qPCR 및 ELISA 기반 항염증 효능평가", "마우스 전층 피부결손 모델 조직학적 분석"],
+        results: ["단일 네트워크 대비 신축성 약 1.5배 향상", "기계적 강도 약 2배 증가", "파단에너지 약 4배 증가", "염증성 cytokine 발현 억제", "M2 macrophage polarization 유도", "혈관 생성과 재상피화 촉진"],
+        techniques: ["고분자 합성", "UTM", "Rheometer", "3D Printing", "Cell Culture", "RT-qPCR", "ELISA", "Histological Analysis"],
+        paper: null
+      },
+      {
+        number: "Project 02",
+        title: "Self-healing Hydrogel for 3D Bioprinting",
+        type: "공동저자(4저자) · SCIE",
+        description: "가수분해 안정성과 자가치유 특성을 향상시킨 히알루론산 기반 바이오잉크를 개발하고, 조직공학용 3D 바이오프린팅 소재로의 적용 가능성을 평가한 공동 연구",
+        scheme: "project-02-scheme.png",
+        schemeAlt: "자가치유 하이드로겔의 가수분해 안정성과 3D 바이오프린팅 과정을 나타낸 논문 원본 scheme",
+        achievements: ["가수분해 안정성 향상", "Self-healing 및 3D 바이오프린팅 적합성 확보", "연골·골 조직공학용 바이오잉크 플랫폼 제시"],
+        keywords: ["Hyaluronic Acid", "Self-healing", "Hydrolytic Stability", "3D Bioprinting", "Biomaterials"],
+        overview: "기존 hydrazone 결합의 가수분해 문제를 개선하기 위해 가수분해 안정성이 높은 acylhydrazone 결합을 형성하고, 추가 가교제를 도입하여 자가치유 특성을 확보한 히알루론산 기반 바이오잉크 개발",
+        work: ["히알루론산 기반 하이드로겔 제조", "Rheological characterization", "Self-healing 특성 평가", "가수분해 안정성 평가", "압출 기반 3D 바이오프린팅", "세포 생존율 및 분화 관련 분석", "연구 데이터 정리 및 논문 작성 참여"],
+        results: ["기존 히알루론산 하이드로겔 대비 가수분해 안정성 향상", "반복적인 구조 회복이 가능한 Self-healing 특성 확보", "압출 기반 3D 바이오프린팅 적합성 확인", "연골 및 골 분화 관련 유전자 발현 증가"],
+        techniques: ["Rheometer", "Self-healing Evaluation", "Hydrolytic Stability", "Extrusion-based 3D Printing", "Cell-based Assay"],
+        paper: { role: "공동저자(4저자)", journal: "International Journal of Bioprinting", index: "SCIE", date: "2025.10", doi: "10.36922/IJB025370372" }
+      },
+      {
+        number: "Project 03",
+        title: "Stretchable & Adhesive Wound Patch",
+        type: "공동저자(4저자) · SCIE",
+        description: "신축성, 조직 접착성 및 항산화 기능을 갖는 하이드로겔 상처 패치를 개발하고, 조직 재생 효과를 평가한 공동 연구",
+        scheme: "project-03-scheme.png",
+        schemeAlt: "하이드로겔 형성, 3D 프린팅, 코팅 및 상처 모델 적용을 나타낸 논문 원본 scheme",
+        achievements: ["신축성 및 조직 접착성 향상", "항산화·지혈 기능 구현", "조직 재생을 위한 기능성 상처 드레싱 플랫폼 제시"],
+        keywords: ["Hydrogel", "Double Network", "Tissue Adhesion", "Antioxidant", "Histological Analysis"],
+        overview: "히알루론산과 젤라틴의 이중 네트워크 구조를 형성하고, gallic acid를 도입하여 조직 접착성, 항산화 및 지혈 기능을 구현한 3D 프린팅 상처 패치 개발",
+        work: ["히알루론산·젤라틴 기반 하이드로겔 제조", "기계적 물성과 신축성 평가", "Self-healing 및 3D 프린팅 적합성 평가", "조직 접착성과 항산화 기능 평가", "혈액응고 및 항균 활성 평가", "세포 생존율 평가", "랫드 전층 피부결손 모델 조직학적 분석", "연구 데이터 정리 및 논문 작성 참여"],
+        results: ["높은 신장률과 Self-healing 특성 확보", "조직 접착성 및 항산화 기능 구현", "혈액응고 촉진 및 항균 활성 확인", "콜라겐 침착과 신혈관 형성 증가", "조직 재생 촉진 확인"],
+        techniques: ["Hydrogel Formulation", "Mechanical Characterization", "3D Printing", "Tissue Adhesion", "Cell-based Assay", "Histological Analysis"],
+        paper: { role: "공동저자(4저자)", journal: "International Journal of Biological Macromolecules", index: "SCIE", date: "2026.01", doi: "10.1016/j.ijbiomac.2026.150392" }
+      }
+    ];
+
+    const projectGrid = document.getElementById("project-grid");
+    const modal = document.getElementById("project-modal");
+    const modalBody = document.getElementById("modal-body");
+    const modalTitle = document.getElementById("modal-title");
+    const modalKicker = document.getElementById("modal-kicker");
+    const modalClose = modal.querySelector(".modal-close");
+    let lastFocusedElement = null;
+
+    const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+    })[char]);
+    const listHTML = (items) => `<ul>${items.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>`;
+    const modalSection = (title, content) => `<section class="modal-section"><h3>${escapeHTML(title)}</h3>${content}</section>`;
+
+    function renderProjects() {
+      if (!projectGrid) return;
+      projectGrid.innerHTML = projects.map((project, index) => `
+        <article class="project-card reveal">
+          <div class="project-number"><span>${escapeHTML(project.number)}</span><span class="project-type">${escapeHTML(project.type)}</span></div>
+          <h3>${escapeHTML(project.title)}</h3>
+          <p class="project-desc">${escapeHTML(project.description)}</p>
+          <ul class="achievement-list">${project.achievements.map(item => `<li>${escapeHTML(item)}</li>`).join("")}</ul>
+          <button class="button project-detail" type="button" data-project="${index}" aria-label="${escapeHTML(project.title)} 상세 보기">상세 보기</button>
+        </article>
+      `).join("");
+    }
+
+    function openModal(index, trigger) {
+      const project = projects[index];
+      if (!project || !modal || !modalBody) return;
+      lastFocusedElement = trigger || document.activeElement;
+      modalKicker.textContent = project.number;
+      modalTitle.textContent = project.title;
+
+      const paperHTML = project.paper
+        ? `<dl class="paper-info"><dt>저자 구분</dt><dd>${escapeHTML(project.paper.role)}</dd><dt>저널</dt><dd>${escapeHTML(project.paper.journal)}</dd><dt>등재 구분</dt><dd>${escapeHTML(project.paper.index)}</dd><dt>게재 시점</dt><dd>${escapeHTML(project.paper.date)}</dd><dt>DOI</dt><dd><a href="https://doi.org/${escapeHTML(project.paper.doi)}" target="_blank" rel="noopener noreferrer">${escapeHTML(project.paper.doi)}</a></dd></dl>`
+        : "<p>해당 없음</p>";
+
+      modalBody.innerHTML =
+        `<div class="modal-meta">${escapeHTML(project.type)}</div>` +
+        `<figure class="modal-scheme"><img src="${escapeHTML(project.scheme)}" alt="${escapeHTML(project.schemeAlt)}"></figure>` +
+        `<div class="modal-section-grid">` +
+          modalSection("연구 개요", `<p>${escapeHTML(project.overview)}</p>`) +
+          modalSection("연구 내용", `<p>${escapeHTML(project.description)}</p>`) +
+          modalSection("주요 수행", listHTML(project.work)) +
+          modalSection("주요 결과", listHTML(project.results)) +
+          modalSection("활용 기술", `<div class="keywords">${project.techniques.map(item => `<span class="tag">${escapeHTML(item)}</span>`).join("")}</div>`) +
+          modalSection("논문 정보", paperHTML) +
+        `</div>`;
+
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") lastFocusedElement.focus();
+    }
+
+    renderProjects();
+    projectGrid?.addEventListener("click", event => {
+      const button = event.target.closest(".project-detail");
+      if (button) openModal(Number(button.dataset.project), button);
+    });
+    modalClose?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", event => {
+      if (!modal?.classList.contains("open")) return;
+      if (event.key === "Escape") closeModal();
+      if (event.key === "Tab") {
+        const focusable = [...modal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')].filter(el => !el.disabled);
+        if (!focusable.length) return;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+
+    // 모바일 메뉴
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.getElementById("nav-menu");
+    function closeMenu() {
+      menuToggle?.setAttribute("aria-expanded", "false");
+      menuToggle?.setAttribute("aria-label", "메뉴 열기");
+      navMenu?.classList.remove("open");
+    }
+    menuToggle?.addEventListener("click", () => {
+      const willOpen = menuToggle.getAttribute("aria-expanded") !== "true";
+      menuToggle.setAttribute("aria-expanded", String(willOpen));
+      menuToggle.setAttribute("aria-label", willOpen ? "메뉴 닫기" : "메뉴 열기");
+      navMenu?.classList.toggle("open", willOpen);
+    });
+    navMenu?.addEventListener("click", event => { if (event.target.closest("a")) closeMenu(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 760) closeMenu(); });
+
+    // 현재 섹션 내비게이션 강조
+    const sectionLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const observedSections = sectionLinks.map(link => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            sectionLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: "-30% 0px -60% 0px" });
+      observedSections.forEach(section => navObserver.observe(section));
+    }
+
+    // 절제된 스크롤 등장 효과
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); revealObserver.unobserve(entry.target); }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+    }
+
+    // 이력서가 없는 웹 배포 환경에서는 오류 대신 안내
+    document.querySelectorAll(".resume-link").forEach(link => {
+      link.addEventListener("click", async event => {
+        if (location.protocol === "file:") return;
+        try {
+          const response = await fetch(link.getAttribute("href"), { method: "HEAD" });
+          if (!response.ok) {
+            event.preventDefault();
+            window.alert("이력서 파일이 아직 등록되지 않았습니다.");
+          }
+        } catch (_) {
+          event.preventDefault();
+          window.alert("이력서 파일을 확인할 수 없습니다.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
